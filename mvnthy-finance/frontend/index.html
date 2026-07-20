@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Tracker - Mvnthy Finance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/landing.css">
+</head>
+
+<body>
+
+    <div id="page-landing" class="page active" style="width: 100%;">
+        <div class="landing-container">
+            <h1><i class="fa-solid fa-wallet text-income"></i> Mvnthy Finance</h1>
+            <p>Take control of your money, reach your financial goals, and see where your money goes. <br>A simple,
+                secure, and professional personal finance tracker built for you.</p>
+
+            <div class="features-grid">
+                <div class="feature-box">
+                    <i class="fa-solid fa-chart-pie text-income"></i>
+                    <h3>Track Balance</h3>
+                    <p style="font-size:14px; margin:0;">Monitor your income, expenses, and net balance instantly.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fa-solid fa-bolt" style="color: #eab308;"></i>
+                    <h3>Easy Inputs</h3>
+                    <p style="font-size:14px; margin:0;">Quickly add and categorize your transactions anytime.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fa-solid fa-shield-halved" style="color: var(--active-color);"></i>
+                    <h3>100% Secure</h3>
+                    <p style="font-size:14px; margin:0;">Your data is completely protected and safe with us.</p>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-submit btn-large" onclick="navigateToAuth('login')">Sign In / Log In <i
+                        class="fa-solid fa-right-to-bracket"></i></button>
+                <button class="btn-guest btn-large" onclick="startGuestMode()">Continue as Guest <i
+                        class="fa-solid fa-user-secret"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-login" class="page" style="width: 100%;">
+        <div class="auth-container">
+            <h2 style="border:none; text-align:center; margin-bottom:10px;"><i
+                    class="fa-solid fa-wallet text-income"></i> Mvnthy Finance</h2>
+            <h3>Sign In to Your Account</h3>
+            <form id="login-form">
+                <div class="form-group" style="text-align: left;">
+                    <label>Email Address</label>
+                    <input type="email" id="login-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group" style="text-align: left;">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn-submit">Sign In</button>
+            </form>
+            <div class="auth-footer">
+                Don't have an account? <span class="auth-link" onclick="navigateToAuth('register')">Register here</span>
+                <br><br>
+                <span class="auth-link" onclick="backToLanding()"><i class="fa-solid fa-arrow-left"></i> Back to
+                    Home</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-register" class="page" style="width: 100%;">
+        <div class="auth-container">
+            <h2 style="border:none; text-align:center; margin-bottom:10px;"><i
+                    class="fa-solid fa-wallet text-income"></i> Mvnthy Finance</h2>
+            <h3>Create New Account</h3>
+            <form id="register-form">
+                <div class="form-group" style="text-align: left;">
+                    <label>Full Name</label>
+                    <input type="text" id="reg-name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group" style="text-align: left;">
+                    <label>Email Address</label>
+                    <input type="email" id="reg-email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group" style="text-align: left;">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" placeholder="Create password" required>
+                </div>
+                <button type="submit" class="btn-submit">Register</button>
+            </form>
+            <div class="auth-footer">
+                Already have an account? <span class="auth-link" onclick="navigateToAuth('login')">Sign In here</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-sidebar" class="sidebar hidden">
+        <div class="sidebar-brand" style="margin-bottom: 5px;">
+            <i class="fa-solid fa-wallet text-income"></i> Mvnthy Finance
+        </div>
+        <span id="user-status-badge" class="user-badge">Guest Mode</span>
+
+        <ul class="sidebar-menu">
+            <li id="menu-dashboard" class="active"><a onclick="switchPage('dashboard')"><i
+                        class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+            <li id="menu-add"><a onclick="switchPage('add')"><i class="fa-solid fa-circle-plus"></i> Add Transaction</a>
+            </li>
+            <li id="menu-analytics"><a onclick="switchPage('analytics')"><i class="fa-solid fa-chart-line"></i>
+                    Analytics</a></li>
+            <li style="margin-top: auto;"><a onclick="logout()" style="color: var(--accent-red);"><i
+                        class="fa-solid fa-right-from-bracket"></i> Exit App</a></li>
+        </ul>
+    </div>
+
+    <div id="app-content" class="main-content full-width">
+        <div id="page-dashboard" class="page">
+            <h2>📊 Financial Overview</h2>
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h4>Total Balance</h4>
+                    <p id="total-balance" class="balance-p">$0.00</p>
+                </div>
+                <div class="card">
+                    <h4>Total Income</h4>
+                    <p id="total-income" class="income-p">$0.00</p>
+                </div>
+                <div class="card">
+                    <h4>Total Expense</h4>
+                    <p id="total-expense" class="expense-p">$0.00</p>
+                </div>
+            </div>
+
+            <h2>📋 Recent Transactions</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transaction-table-body">
+                        <tr>
+                            <td colspan="5" style="text-align: center;">Loading data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="page-add" class="page">
+            <h2>➕ Record New Transaction</h2>
+            <div class="form-container">
+                <form id="transaction-form">
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" id="title" placeholder="e.g., Monthly Salary, Dinner" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount ($)</label>
+                        <input type="number" step="0.01" id="amount" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Transaction Type</label>
+                        <select id="type">
+                            <option value="expense">📉 Expense</option>
+                            <option value="income">📈 Income</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <input type="text" id="category" placeholder="e.g., Food, Salary, Transport" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Save Transaction</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="page-analytics" class="page">
+            <h2>📈 Expense Analytics</h2>
+            <div class="card" style="text-align: center; padding: 50px; color: var(--text-sub);">
+                <i class="fa-solid fa-chart-gantt" style="font-size: 48px; margin-bottom: 20px;"></i>
+                <p>Charts and visual statistics are coming soon!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load order matters: config/state first, then modules that use them,
+         then modules that attach event listeners to elements defined in state.js -->
+    <script src="js/config.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/transactions.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>
